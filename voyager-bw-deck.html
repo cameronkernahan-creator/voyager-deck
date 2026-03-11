@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyager Visual — Productization Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════
+   TOKENS
+═══════════════════════════════════ */
+:root {
+  --bg: #000000;
+  --bg-1: #0d0d0d;
+  --bg-2: #141414;
+  --bg-3: #1a1a1a;
+  --red:     #ff2d2d;
+  --red-10:  rgba(255,45,45,.10);
+  --red-05:  rgba(255,45,45,.05);
+  --red-30:  rgba(255,45,45,.30);
+  --teal: #ffffff;
+  --coral: #888888;
+  --white:    #ffffff;
+  --muted: #888888;
+  --muted-40: rgba(136,136,136,.45);
+  --border: rgba(255,255,255,.08);
+  --border-2: rgba(255,255,255,.14);
+}
+
+/* ═══════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════════
+   TYPOGRAPHY HELPERS
+═══════════════════════════════════ */
+.serif{font-family:'Outfit',sans-serif;}
+.lime{color:var(--red);}
+.teal{color:#ffffff;}
+.coral{color:#888888;}
+.muted{color:var(--muted);}
+
+/* ═══════════════════════════════════
+   LAYOUT
+═══════════════════════════════════ */
+.wrap{max-width:1140px;margin:0 auto;padding:0 2rem;}
+.section{padding:7rem 0;border-top:1px solid var(--border);}
+.section:first-child{border-top:none;}
+
+.sec-icon{
+  width:46px;height:46px;border-radius:12px;
+  background:var(--bg-2);border:1px solid var(--border-2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;margin:0 auto 1.5rem;
+  box-shadow:0 0 24px rgba(255,45,45,.07);
+}
+.sec-label{
+  display:block;font-size:.62rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--red);
+  margin-bottom:.9rem;font-weight:600;
+}
+.sec-title{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:600;line-height:1.08;
+  letter-spacing:-.025em;margin-bottom:1rem;
+}
+.sec-sub{
+  color:var(--muted);font-size:.93rem;
+  line-height:1.75;max-width:520px;
+}
+.center{text-align:center;}
+.center .sec-sub{margin:0 auto;}
+
+/* ═══════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes drift{
+  0%,100%{transform:translate(0,0);}
+  50%{transform:translate(-2%,1.5%);}
+}
+@keyframes pulse{
+  0%,100%{opacity:.3;}50%{opacity:1;}
+}
+@keyframes pipePulse{
+  0%,100%{border-color:rgba(255,45,45,.2);background:var(--red-05);}
+  50%{border-color:rgba(255,45,45,.6);background:var(--red-10);box-shadow:0 0 14px rgba(255,45,45,.12);}
+}
+@keyframes barGrow{
+  from{transform:scaleX(0);}to{transform:scaleX(1);}
+}
+@keyframes logoScroll{
+  0%{transform:translateX(0);}100%{transform:translateX(-50%);}
+}
+@keyframes waveAnim{
+  0%,100%{opacity:.35;transform:scaleY(1);}
+  50%{opacity:1;transform:scaleY(1.25);}
+}
+
+/* ═══════════════════════════════════
+   NAV
+═══════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(9,9,11,.8);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Outfit',sans-serif;
+  font-size:1.05rem;letter-spacing:.04em;color:var(--white);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--red);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:.78rem;color:var(--muted);text-decoration:none;
+  letter-spacing:.04em;transition:color .2s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{
+  padding:.5rem 1.25rem;border-radius:7px;
+  background:var(--red-10);border:1px solid var(--red-30);
+  color:var(--red);font-size:.78rem;font-weight:500;
+  text-decoration:none;transition:all .25s;letter-spacing:.03em;
+}
+.nav-cta:hover{background:var(--red);color:#000000;}
+
+/* ═══════════════════════════════════
+   HERO
+═══════════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:8rem 2rem 5rem;
+  position:relative;overflow:hidden;border-top:none;
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 25% 40%,rgba(255,45,45,.06) 0%,transparent 55%),
+    radial-gradient(ellipse at 75% 65%,rgba(46,207,176,.04) 0%,transparent 45%);
+  animation:drift 22s ease-in-out infinite;pointer-events:none;
+}
+/* grain */
+#hero::after{
+  content:'';position:absolute;inset:0;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-block;padding:.35rem 1.1rem;
+  border:1px solid var(--red-30);border-radius:100px;
+  color:var(--red);font-size:.65rem;letter-spacing:.2em;
+  text-transform:uppercase;margin-bottom:2.5rem;
+  position:relative;z-index:1;
+  animation:fadeUp .9s ease .15s both;
+}
+#hero h1{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(3.2rem,9vw,7rem);
+  color:var(--white);line-height:1.0;
+  margin-bottom:1.75rem;position:relative;z-index:1;
+  animation:fadeUp .9s ease .3s both;font-weight:700;
+  letter-spacing:-.03em;
+}
+#hero h1 em{color:var(--red);}
+.hero-sub{
+  font-size:clamp(.95rem,1.8vw,1.15rem);
+  color:var(--muted);max-width:560px;line-height:1.75;
+  position:relative;z-index:1;
+  animation:fadeUp .9s ease .45s both;
+}
+.hero-actions{
+  display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;
+  justify-content:center;position:relative;z-index:1;
+  animation:fadeUp .9s ease .6s both;
+}
+.btn{
+  padding:.75rem 1.75rem;border-radius:8px;
+  font-size:.85rem;font-weight:500;cursor:pointer;
+  text-decoration:none;transition:all .25s;
+  font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;
+  display:inline-block;
+}
+.btn-primary{
+  background:var(--red);color:#000000;
+  border:1px solid var(--red);font-weight:600;
+}
+.btn-primary:hover{background:#ff5555;box-shadow:0 0 28px rgba(255,45,45,.28);}
+.btn-ghost{
+  background:transparent;color:var(--muted);
+  border:1px solid var(--border-2);
+}
+.btn-ghost:hover{color:var(--white);border-color:rgba(255,255,255,.2);}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  color:var(--muted);font-size:.62rem;letter-spacing:.15em;
+  text-transform:uppercase;z-index:1;
+  animation:fadeUp .9s ease 1s both;
+}
+.hero-scroll::after{
+  content:'';display:block;width:1px;height:28px;
+  background:var(--muted);margin:.5rem auto 0;
+  animation:pulse 2.2s ease infinite;
+}
+/* stat strip */
+.hero-stats{
+  display:flex;gap:3rem;margin-top:3.5rem;flex-wrap:wrap;
+  justify-content:center;position:relative;z-index:1;
+  animation:fadeUp .9s ease .75s both;
+  padding-top:3rem;
+  border-top:1px solid var(--border);
+}
+.h-stat-num{
+  font-family:'Outfit',sans-serif;
+  font-size:2rem;color:var(--red);line-height:1;
+}
+.h-stat-lbl{
+  font-size:.65rem;color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase;margin-top:.25rem;
+}
+
+/* ═══════════════════════════════════
+   PROBLEM — BENTO
+═══════════════════════════════════ */
+.bento{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:1rem;margin-top:3.5rem;
+}
+.bc{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:14px;padding:1.75rem;
+  transition:border-color .35s,transform .35s;
+  position:relative;overflow:hidden;
+}
+.bc:hover{border-color:var(--border-2);transform:translateY(-3px);}
+.bc::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.bc-num{
+  font-family:'Outfit',sans-serif;
+  font-size:2.2rem;color:rgba(255,255,255,.05);
+  line-height:1;margin-bottom:.5rem;
+}
+.bc-title{font-size:.95rem;font-weight:600;margin-bottom:.5rem;}
+.bc-body{font-size:.8rem;color:var(--muted);line-height:1.68;}
+
+.b-wide{grid-column:span 8;}
+.b-narrow{grid-column:span 4;}
+.b-third{grid-column:span 4;}
+.b-half{grid-column:span 6;}
+
+/* featured card */
+.bc.featured{
+  background:var(--bg-2);
+  border-color:var(--red-30);
+}
+.bc.featured::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;
+  width:160px;height:160px;
+  background:radial-gradient(circle,rgba(255,45,45,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* ═══════════════════════════════════
+   PHILOSOPHY
+═══════════════════════════════════ */
+#philosophy .inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.phil-quote{
+  padding:2rem 2.25rem;
+  border-left:2px solid var(--red);
+  background:var(--red-05);border-radius:0 10px 10px 0;
+  margin-bottom:2rem;
+}
+.phil-quote p{
+  font-family:'Outfit',sans-serif;
+  font-size:1.3rem;
+  color:var(--white);line-height:1.6;
+}
+.phil-quote .attr{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.7rem;color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-top:.75rem;font-style:normal;
+  display:flex;align-items:center;gap:.5rem;
+}
+.phil-quote .attr::before{
+  content:'';display:block;width:18px;height:1px;background:var(--red);
+}
+/* stat grid */
+.stat-4{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.25rem;
+}
+.stat-box{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem 1.5rem;
+  transition:border-color .3s;
+}
+.stat-box:hover{border-color:var(--red-30);}
+.stat-box .n{
+  font-family:'Outfit',sans-serif;
+  font-size:2rem;color:var(--red);line-height:1;
+}
+.stat-box .l{
+  font-size:.65rem;color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase;margin-top:.3rem;
+}
+
+/* ═══════════════════════════════════
+   4P FRAMEWORK
+═══════════════════════════════════ */
+.fw-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1rem;margin-top:3rem;
+}
+.fw-card{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:14px;padding:2rem 1.5rem;
+  transition:all .35s;position:relative;overflow:hidden;
+}
+.fw-card:hover{border-color:var(--red-30);transform:translateY(-4px);}
+.fw-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:linear-gradient(to right,transparent,var(--red),transparent);
+  opacity:0;transition:opacity .35s;
+}
+.fw-card:hover::before{opacity:1;}
+.fw-num{
+  font-family:'Outfit',sans-serif;
+  font-size:2.5rem;color:var(--red);opacity:.25;
+  line-height:1;margin-bottom:.75rem;
+}
+.fw-card h3{font-size:1.05rem;font-weight:600;margin-bottom:.6rem;}
+.fw-card p{font-size:.8rem;color:var(--muted);line-height:1.68;}
+
+/* ═══════════════════════════════════
+   FEATURE SHOWCASE (SCREENSHOT MATCH)
+═══════════════════════════════════ */
+.feat-body{
+  display:grid;grid-template-columns:1fr 1.5fr;
+  gap:4rem;align-items:center;margin-top:4rem;
+}
+.feat-list{display:flex;flex-direction:column;gap:.5rem;}
+.feat-item{
+  padding:1.35rem 1.5rem;border-radius:12px;
+  border:1px solid transparent;cursor:pointer;
+  transition:all .3s;position:relative;
+}
+.feat-item:hover,.feat-item.active{
+  background:var(--bg-2);border-color:var(--border);
+}
+.feat-item.active{border-color:var(--red-30);}
+.feat-item.active::before{
+  content:'';position:absolute;left:0;top:50%;
+  transform:translateY(-50%);
+  width:3px;height:55%;
+  border-radius:0 2px 2px 0;background:var(--red);
+}
+.feat-item-icon{font-size:.9rem;margin-bottom:.4rem;opacity:.6;}
+.feat-item.active .feat-item-icon{opacity:1;}
+.feat-title{font-size:.95rem;font-weight:600;margin-bottom:.3rem;}
+.feat-desc{font-size:.8rem;color:var(--muted);line-height:1.65;max-width:280px;}
+
+/* Mock screen */
+.screen-wrap{position:relative;}
+.screen-glow{
+  position:absolute;top:-30px;right:-40px;
+  width:220px;height:220px;
+  background:radial-gradient(circle,rgba(255,45,45,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.screen-outer{
+  background:#0a0a0a;border-radius:14px;
+  border:1px solid rgba(255,255,255,.10);overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.screen-chrome{
+  background:#111111;padding:.55rem .85rem;
+  display:flex;align-items:center;gap:.5rem;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.chrome-dots{display:flex;gap:5px;}
+.chrome-dot{width:8px;height:8px;border-radius:50%;}
+.cd-r{background:#FF5F57;}.cd-y{background:#FEBC2E;}.cd-g{background:#28C840;}
+.chrome-url{
+  flex:1;background:rgba(0,0,0,.2);border-radius:5px;
+  height:20px;display:flex;align-items:center;padding:0 .6rem;
+  font-size:.58rem;color:var(--muted-40);margin:0 .5rem;
+}
+.screen-body{padding:1.1rem;background:#0d0d0d;}
+.dash{display:grid;grid-template-columns:40px 1fr 1fr;gap:.65rem;height:300px;}
+.dash-sidebar{
+  background:#111111;border-radius:8px;padding:.55rem .35rem;
+  display:flex;flex-direction:column;gap:.45rem;align-items:center;
+}
+.sb-icon{
+  width:24px;height:24px;border-radius:6px;
+  background:rgba(255,255,255,.04);display:flex;
+  align-items:center;justify-content:center;
+  font-size:.6rem;color:var(--muted-40);transition:all .2s;cursor:pointer;
+}
+.sb-icon.on,.sb-icon:hover{background:var(--red-10);color:var(--red);}
+.dash-panel{
+  background:#111111;border-radius:8px;
+  padding:.85rem;display:flex;flex-direction:column;gap:.65rem;overflow:hidden;
+}
+.mini-lbl{font-size:.52rem;color:var(--muted-40);text-transform:uppercase;letter-spacing:.1em;}
+.mini-stat{font-family:'Outfit',sans-serif;font-size:1.3rem;color:var(--white);line-height:1;}
+.mini-chart{flex:1;position:relative;overflow:hidden;}
+.mini-chart svg{width:100%;height:100%;}
+.asset-list{display:flex;flex-direction:column;gap:.35rem;}
+.asset-row{
+  display:flex;align-items:center;gap:.45rem;
+  padding:.3rem .35rem;border-radius:5px;
+  background:rgba(255,255,255,.02);font-size:.58rem;
+}
+.a-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.a-name{color:rgba(255,255,255,.65);flex:1;}
+.a-badge{font-size:.52rem;padding:.12rem .38rem;border-radius:3px;}
+.s-done{background:rgba(255,45,45,.1);color:var(--red);}
+.s-edit{background:rgba(46,207,176,.1);color:#ffffff;}
+.s-plan{background:rgba(255,255,255,.04);color:rgba(255,255,255,.4);}
+.s-live{background:rgba(232,99,74,.1);color:#888888;}
+
+.donut-row{display:flex;align-items:center;gap:.65rem;flex:1;}
+.d-legend{display:flex;flex-direction:column;gap:.3rem;}
+.d-leg-row{display:flex;align-items:center;gap:.3rem;font-size:.52rem;color:var(--muted-40);}
+.d-leg-dot{width:5px;height:5px;border-radius:50%;}
+.retainer-bar{
+  border-top:1px solid rgba(255,255,255,.05);
+  padding-top:.6rem;margin-top:auto;
+}
+.ret-fill{
+  height:3px;background:rgba(255,255,255,.06);
+  border-radius:2px;overflow:hidden;margin-top:.35rem;
+}
+.ret-inner{
+  width:33%;height:100%;background:var(--red);
+  border-radius:2px;
+}
+
+/* ═══════════════════════════════════
+   DIFFERENTIATORS
+═══════════════════════════════════ */
+.diff-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;margin-top:3rem;
+}
+.diff-card{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:14px;padding:1.75rem;
+  transition:all .3s;
+}
+.diff-card:hover{border-color:var(--red-30);transform:translateY(-3px);}
+.diff-icon{
+  width:38px;height:38px;background:var(--red-10);
+  border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:1rem;margin-bottom:1rem;
+  border:1px solid var(--red-30);
+}
+.diff-card h4{font-size:.95rem;font-weight:600;margin-bottom:.4rem;}
+.diff-card p{font-size:.8rem;color:var(--muted);line-height:1.65;}
+
+/* ═══════════════════════════════════
+   CLIENTS / WHO WE SERVE
+═══════════════════════════════════ */
+.clients-split{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;margin-top:3.5rem;
+}
+.client-cards{display:flex;flex-direction:column;gap:.85rem;}
+.client-card{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:12px;padding:1.35rem 1.5rem;
+  transition:all .3s;
+}
+.client-card:hover{border-color:var(--red-30);}
+.client-card h4{font-size:.95rem;font-weight:600;margin-bottom:.3rem;}
+.client-card p{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.pill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem;}
+.pill{
+  padding:.35rem .9rem;border-radius:100px;
+  font-size:.72rem;border:1px solid var(--border-2);
+  color:var(--muted);transition:all .25s;cursor:default;
+}
+.pill:hover{border-color:var(--red-30);color:var(--red);}
+.pill.on{border-color:var(--red-30);background:var(--red-10);color:var(--red);}
+
+/* ═══════════════════════════════════
+   WORKFLOW
+═══════════════════════════════════ */
+.workflow{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:.75rem;margin-top:3rem;position:relative;
+}
+.workflow::before{
+  content:'';position:absolute;
+  top:22px;left:10%;right:10%;height:1px;
+  background:linear-gradient(to right,transparent,var(--red-30) 20%,var(--red-30) 80%,transparent);
+}
+.wf-step{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:14px;padding:1.75rem 1.25rem 1.5rem;
+  text-align:center;transition:all .3s;
+}
+.wf-step:hover{border-color:var(--red-30);transform:translateY(-3px);}
+.wf-circle{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--red-30);background:var(--red-10);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Outfit',sans-serif;
+  font-size:1.1rem;color:var(--red);
+  margin:0 auto 1rem;
+  position:relative;z-index:1;
+  background:var(--bg-1);
+}
+.wf-step h4{font-size:.9rem;font-weight:600;margin-bottom:.4rem;}
+.wf-step p{font-size:.75rem;color:var(--muted);line-height:1.6;}
+
+/* ═══════════════════════════════════
+   OUTCOMES
+═══════════════════════════════════ */
+.outcomes-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;margin-top:3rem;
+}
+.oc{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:14px;padding:1.75rem;
+  border-left:2px solid var(--red);
+  transition:all .3s;
+}
+.oc:hover{border-color:var(--red-30);transform:translateY(-3px);}
+.oc:nth-child(2){border-left-color:#ffffff;}
+.oc:nth-child(3){border-left-color:#888888;}
+.oc:nth-child(4){border-left-color:#ffffff;}
+.oc:nth-child(5){border-left-color:#888888;}
+.oc:nth-child(6){border-left-color:var(--red);}
+.oc h4{font-size:.95rem;font-weight:600;margin-bottom:.4rem;}
+.oc p{font-size:.8rem;color:var(--muted);line-height:1.65;}
+
+/* ═══════════════════════════════════
+   PRICING
+═══════════════════════════════════ */
+.billing-toggle{
+  display:flex;align-items:center;justify-content:center;
+  gap:.75rem;margin-top:1.5rem;
+}
+.t-lbl{font-size:.8rem;color:var(--muted);transition:color .2s;}
+.t-lbl.on{color:var(--white);}
+.t-track{
+  width:42px;height:22px;border-radius:11px;
+  background:var(--bg-2);border:1px solid var(--red-30);
+  position:relative;cursor:pointer;transition:background .3s;
+}
+.t-track.on{background:var(--red-10);}
+.t-thumb{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--muted);position:absolute;
+  top:2px;left:3px;transition:all .3s;
+}
+.t-track.on .t-thumb{left:21px;background:var(--red);}
+.save-tag{
+  font-size:.62rem;background:var(--red-10);color:var(--red);
+  border:1px solid var(--red-30);padding:.15rem .5rem;
+  border-radius:100px;opacity:0;transition:opacity .3s;
+}
+.save-tag.show{opacity:1;}
+
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;margin-top:3rem;
+}
+.pc{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:14px;padding:2rem 1.75rem;
+  display:flex;flex-direction:column;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.pc:hover{border-color:var(--border-2);transform:translateY(-3px);}
+.pc.featured{background:var(--bg-2);border-color:var(--red-30);}
+.pc.featured::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--red),transparent);
+}
+.pc-tier{
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.75rem;font-weight:600;
+}
+.featured .pc-tier{color:var(--red);}
+.pc-amount{
+  font-family:'Outfit',sans-serif;
+  font-size:2.2rem;color:var(--white);line-height:1;
+}
+.pc-period{font-size:.78rem;color:var(--muted);margin-left:.2rem;}
+.pc-desc{
+  font-size:.78rem;color:var(--muted-40);line-height:1.6;
+  margin:1rem 0 1.25rem;padding-bottom:1.25rem;
+  border-bottom:1px solid var(--border);
+}
+.pc-features{list-style:none;display:flex;flex-direction:column;gap:.55rem;flex:1;margin-bottom:1.75rem;}
+.pc-features li{
+  font-size:.78rem;color:var(--muted);
+  display:flex;align-items:flex-start;gap:.55rem;line-height:1.45;
+}
+.pc-features li::before{
+  content:'✓';color:#ffffff;font-size:.68rem;flex-shrink:0;margin-top:.1rem;
+}
+.featured .pc-features li::before{color:var(--red);}
+.pc-btn{
+  display:block;text-align:center;padding:.72rem 1.5rem;
+  border-radius:8px;font-size:.8rem;font-weight:500;
+  text-decoration:none;transition:all .25s;
+  border:1px solid var(--border-2);color:var(--muted);
+  font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;cursor:pointer;
+}
+.pc-btn:hover{color:var(--white);border-color:rgba(255,255,255,.2);}
+.pc-btn.cta{background:var(--red);border-color:var(--red);color:#000000;font-weight:600;}
+.pc-btn.cta:hover{background:#ff5555;box-shadow:0 0 24px rgba(255,45,45,.3);}
+
+/* ═══════════════════════════════════
+   PARTNERSHIP
+═══════════════════════════════════ */
+.partner-split{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;margin-top:3.5rem;
+}
+.compare{display:flex;flex-direction:column;gap:.85rem;}
+.compare-card{
+  background:var(--bg-1);border:1px solid var(--border);
+  border-radius:12px;padding:1.35rem 1.5rem;
+}
+.compare-card.good{border-color:var(--red-30);}
+.compare-card h4{font-size:.9rem;font-weight:600;margin-bottom:.4rem;}
+.compare-card p{font-size:.8rem;color:var(--muted);line-height:1.6;}
+
+/* ═══════════════════════════════════
+   CTA SECTION
+═══════════════════════════════════ */
+#cta{
+  text-align:center;padding:8rem 2rem;position:relative;overflow:hidden;
+  border-top:1px solid var(--border);
+}
+#cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(255,45,45,.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+#cta h2{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  color:var(--white);margin-bottom:1rem;position:relative;z-index:1;
+}
+#cta h2 em{color:var(--red);}
+#cta p{color:var(--muted);font-size:.95rem;max-width:460px;margin:0 auto 2.5rem;line-height:1.75;position:relative;z-index:1;}
+.cta-steps{
+  display:flex;justify-content:center;gap:4rem;
+  flex-wrap:wrap;position:relative;z-index:1;
+  margin-top:2.5rem;
+}
+.cs{text-align:center;}
+.cs-num{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--red-30);color:var(--red);
+  font-family:'Outfit',sans-serif;font-size:1rem;
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:.75rem;
+}
+.cs h4{font-size:.88rem;color:var(--white);margin-bottom:.25rem;}
+.cs p{font-size:.75rem;color:var(--muted);}
+
+/* ═══════════════════════════════════
+   LOGO STRIP
+═══════════════════════════════════ */
+.logos-section{
+  padding:4.5rem 2rem 5rem;
+  border-top:1px solid var(--border);
+  position:relative;
+}
+.logos-label{
+  text-align:center;font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(255,255,255,.2);
+  margin-bottom:3.5rem;font-weight:500;
+}
+.marquee-outer{
+  overflow:hidden;
+  mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);
+}
+.marquee-row{
+  display:flex;align-items:center;gap:0;
+  width:max-content;
+  animation:logoScroll 36s linear infinite;
+}
+.marquee-row:hover{animation-play-state:paused;}
+.logo-brand{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 3.5rem;height:60px;
+  border-right:1px solid rgba(255,255,255,.06);
+  opacity:.3;transition:opacity .3s ease;
+  cursor:default;white-space:nowrap;flex-shrink:0;
+}
+.logo-brand:hover{opacity:.65;}
+.lb-royal{
+  font-family:'Outfit',sans-serif;font-weight:300;
+  font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
+  color:#fff;line-height:1.7;text-align:center;
+}
+.lb-royal-crown{font-size:.9rem;display:block;margin-bottom:.1rem;text-align:center;}
+.lb-leading{
+  font-family:'Outfit',sans-serif;font-weight:400;
+  font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;line-height:1.9;text-align:center;
+}
+.lb-six{
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+}
+.lb-six-dots{display:flex;gap:3px;flex-wrap:wrap;width:24px;justify-content:center;}
+.lb-six-dot{width:5px;height:5px;border-radius:50%;background:#fff;}
+.lb-six-text{
+  font-family:'Outfit',sans-serif;font-weight:400;
+  font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;
+}
+.lb-tswalu{
+  font-family:'Outfit',sans-serif;font-weight:600;
+  font-size:.65rem;letter-spacing:.32em;text-transform:uppercase;color:#fff;
+}
+.lb-forbes{display:flex;flex-direction:column;align-items:center;gap:.08rem;}
+.lb-forbes-main{
+  font-family:'Outfit',sans-serif;font-weight:700;
+  font-size:1.3rem;letter-spacing:.01em;color:#fff;line-height:1;
+}
+.lb-forbes-sub{
+  font-family:'Outfit',sans-serif;font-weight:400;
+  font-size:.42rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;
+  border-top:1px solid rgba(255,255,255,.45);padding-top:.18rem;
+  width:100%;text-align:center;
+}
+.lb-oneonly{
+  font-family:'Georgia',serif;font-weight:400;
+  font-size:1.05rem;color:#fff;letter-spacing:.03em;
+  font-style:italic;
+}
+.lb-ritz{display:flex;flex-direction:column;align-items:center;gap:.2rem;}
+.lb-ritz-crest{font-size:.8rem;}
+.lb-ritz-text{
+  font-family:'Outfit',sans-serif;font-weight:400;
+  font-size:.48rem;letter-spacing:.25em;text-transform:uppercase;color:#fff;
+}
+/* hide old marquee */
+.marquee-section{display:none;}
+
+/* ═══════════════════════════════════
+   FOOTER
+═══════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:1.75rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{
+  font-family:'Outfit',sans-serif;
+  font-size:.95rem;color:var(--muted);letter-spacing:.04em;
+}
+.footer-logo span{color:var(--red);}
+.footer-copy{font-size:.68rem;color:rgba(138,155,170,.35);letter-spacing:.05em;}
+.footer-locations{font-size:.68rem;color:rgba(138,155,170,.35);letter-spacing:.1em;text-transform:uppercase;}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media(max-width:960px){
+  .fw-grid{grid-template-columns:1fr 1fr;}
+  .diff-grid{grid-template-columns:1fr 1fr;}
+  .pricing-grid{grid-template-columns:1fr 1fr;}
+  .clients-split,.partner-split,#philosophy .inner{grid-template-columns:1fr;gap:2.5rem;}
+  .feat-body{grid-template-columns:1fr;gap:2.5rem;}
+  .outcomes-grid{grid-template-columns:1fr 1fr;}
+  .workflow{grid-template-columns:1fr 1fr;}
+  .workflow::before{display:none;}
+  .b-wide{grid-column:span 12;}
+  .b-narrow,.b-third,.b-half{grid-column:span 6;}
+  nav .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .pricing-grid,.diff-grid,.outcomes-grid,.fw-grid,.workflow{grid-template-columns:1fr;}
+  .b-narrow,.b-third,.b-half{grid-column:span 12;}
+  .wrap{padding:0 1.25rem;}
+  .section{padding:5rem 0;}
+  .cta-steps{gap:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Voyager <span>Visual</span></a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#system">System</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#cta">Book a Call</a>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section id="hero" class="section">
+  <span class="hero-badge">Productization Deck 2025</span>
+  <h1 class="serif">Voyager <em>Visual</em></h1>
+  <p class="hero-sub">Premium content strategy and cinematic production for luxury brands, founder-led businesses, and high-end real estate.</p>
+  <div class="hero-actions">
+    <a href="#cta" class="btn btn-primary">Book a Discovery Call</a>
+    <a href="#system" class="btn btn-ghost">See the System</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="h-stat-num">4+</div>
+      <div class="h-stat-lbl">Years</div>
+    </div>
+    <div>
+      <div class="h-stat-num">3</div>
+      <div class="h-stat-lbl">Continents</div>
+    </div>
+    <div>
+      <div class="h-stat-num">4P</div>
+      <div class="h-stat-lbl">Framework</div>
+    </div>
+    <div>
+      <div class="h-stat-num">100%</div>
+      <div class="h-stat-lbl">Accountable</div>
+    </div>
+  </div>
+  <span class="hero-scroll">Scroll</span>
+</section>
+
+<!-- ════════════ PROBLEM ════════════ -->
+<section id="problem" class="section">
+<div class="wrap">
+  <div class="center" style="max-width:600px;margin:0 auto 3.5rem;">
+    <div class="sec-icon">⚠</div>
+    <span class="sec-label">The Problem</span>
+    <h2 class="sec-title">Most brands are investing in content that doesn't <em class="serif" style="color:var(--red);font-style:normal;">work.</em></h2>
+    <p class="sec-sub">They hire videographers who shoot beautiful footage. But beautiful footage alone does not drive revenue. Without strategy, distribution, and a system to measure results, content becomes an expense, not a growth asset.</p>
+  </div>
+
+  <div class="bento">
+    <div class="bc b-wide featured">
+      <div class="bc-num serif">01</div>
+      <div class="bc-title">No Strategy</div>
+      <div class="bc-body">Content is shot without understanding the sales journey. There is no connection between what is filmed and what the business actually needs to grow. Beautiful footage without a brief is expensive decoration.</div>
+    </div>
+    <div class="bc b-narrow">
+      <div class="bc-num serif">02</div>
+      <div class="bc-title">No Consistency</div>
+      <div class="bc-body">One-off shoots create spikes but no momentum. Brands go months without fresh content, then scramble to produce something last minute.</div>
+    </div>
+    <div class="bc b-third">
+      <div class="bc-num serif">03</div>
+      <div class="bc-title">No Measurement</div>
+      <div class="bc-body">There is no feedback loop. Content goes out, nobody tracks what works, and the next shoot repeats the same mistakes. No data means no improvement.</div>
+    </div>
+    <div class="bc b-third">
+      <div class="bc-num serif">04</div>
+      <div class="bc-title">No Distribution</div>
+      <div class="bc-body">The best content in the world fails if nobody sees it. Most brands create assets but have no plan for how they reach the right audience at the right time.</div>
+    </div>
+    <div class="bc b-third">
+      <div class="bc-num serif">05</div>
+      <div class="bc-title">No Ownership</div>
+      <div class="bc-body">Freelancers shoot and leave. Nobody owns the full journey from strategy to results. Accountability falls through the cracks between vendors.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ PHILOSOPHY ════════════ -->
+<section id="philosophy" class="section">
+<div class="wrap">
+  <div class="inner">
+    <div>
+      <span class="sec-label">Our Philosophy</span>
+      <h2 class="sec-title">Beautiful visuals alone do not drive <em class="serif" style="color:var(--red);font-style:normal;">revenue.</em></h2>
+      <p class="sec-sub" style="margin-bottom:2rem;">Emotion + Story + Distribution = Results. Every piece of content we create is designed to do three things: capture attention, create emotional resonance, and drive commercial outcomes.</p>
+      <div class="phil-quote">
+        <p>"Content should be a growth engine, not a line item."</p>
+        <div class="attr">Voyager Visual</div>
+      </div>
+    </div>
+    <div class="stat-4">
+      <div class="stat-box">
+        <div class="n">4+</div>
+        <div class="l">Years Active</div>
+      </div>
+      <div class="stat-box">
+        <div class="n">3</div>
+        <div class="l">Continents</div>
+      </div>
+      <div class="stat-box">
+        <div class="n">4P</div>
+        <div class="l">Framework</div>
+      </div>
+      <div class="stat-box">
+        <div class="n">100%</div>
+        <div class="l">Performance Focus</div>
+      </div>
+      <div class="stat-box" style="grid-column:span 2;border-color:var(--red-30);">
+        <div class="n" style="font-size:1.4rem;">Africa · Europe · Middle East</div>
+        <div class="l">Active Markets</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ 4P FRAMEWORK ════════════ -->
+<section id="system" class="section">
+<div class="wrap">
+  <div class="center" style="max-width:580px;margin:0 auto;">
+    <div class="sec-icon">◈</div>
+    <span class="sec-label">The System</span>
+    <h2 class="sec-title">Plan. Produce. Publish. <em class="serif" style="color:var(--red);font-style:normal;">Promote.</em></h2>
+    <p class="sec-sub">Most production companies only do one of these. We do all four, because content only works when the full system is connected.</p>
+  </div>
+  <div class="fw-grid">
+    <div class="fw-card">
+      <div class="fw-num serif">01</div>
+      <h3>Plan</h3>
+      <p>Strategy, positioning, narrative design. We discover the brand, map the sales journey, and define what content needs to do before a camera is ever picked up.</p>
+    </div>
+    <div class="fw-card">
+      <div class="fw-num serif">02</div>
+      <h3>Produce</h3>
+      <p>Cinematic production and creator-style content. Shot with intention, every frame tied back to a strategic purpose. Hero films, social reels, founder stories, property tours.</p>
+    </div>
+    <div class="fw-card">
+      <div class="fw-num serif">03</div>
+      <h3>Publish</h3>
+      <p>Distribution across the right platforms in the right formats. We ensure every asset is optimised for where it lives, whether that is Instagram, YouTube, LinkedIn, or a sales deck.</p>
+    </div>
+    <div class="fw-card">
+      <div class="fw-num serif">04</div>
+      <h3>Promote</h3>
+      <p>Paid media amplification. We put budget behind what works and measure the results. Content becomes a performance tool, not a guessing game.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ FEATURE SHOWCASE ════════════ -->
+<section class="section">
+<div class="wrap">
+  <div class="center" style="max-width:560px;margin:0 auto;">
+    <div class="sec-icon">🎬</div>
+    <span class="sec-label">What We Build</span>
+    <h2 class="sec-title">A content system that <em class="serif" style="color:var(--red);font-style:normal;">compounds.</em></h2>
+    <p class="sec-sub">Every shoot, every edit, every post is part of a connected system. Isolated videos do not build businesses. Connected content does.</p>
+  </div>
+
+  <div class="feat-body">
+    <div class="feat-list">
+      <div class="feat-item active" onclick="setFeat(this)">
+        <div class="feat-item-icon">◈</div>
+        <div class="feat-title">Strategic Direction</div>
+        <div class="feat-desc">Before a camera is picked up, we map your brand, your audience, and your sales journey. Every shoot starts with a brief, not a call sheet.</div>
+      </div>
+      <div class="feat-item" onclick="setFeat(this)">
+        <div class="feat-item-icon">◈</div>
+        <div class="feat-title">Cinematic Production</div>
+        <div class="feat-desc">Cinema cameras, professional lighting, intentional direction. Hero films, social reels, founder stories, property tours. All shot to brief.</div>
+      </div>
+      <div class="feat-item" onclick="setFeat(this)">
+        <div class="feat-item-icon">◈</div>
+        <div class="feat-title">Multi-Platform Publishing</div>
+        <div class="feat-desc">Every asset formatted, captioned, and scheduled across Instagram, YouTube, LinkedIn, and Meta. The right format for every platform.</div>
+      </div>
+      <div class="feat-item" onclick="setFeat(this)">
+        <div class="feat-item-icon">◈</div>
+        <div class="feat-title">Performance Reporting</div>
+        <div class="feat-desc">Monthly data reviews. Hook rates, view duration, conversion signals. Every round of content improves on the last.</div>
+      </div>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="screen-glow"></div>
+      <div class="screen-outer">
+        <div class="screen-chrome">
+          <div class="chrome-dots">
+            <div class="chrome-dot cd-r"></div>
+            <div class="chrome-dot cd-y"></div>
+            <div class="chrome-dot cd-g"></div>
+          </div>
+          <div class="chrome-url">voyagervisual.co.uk / client-dashboard</div>
+        </div>
+        <div class="screen-body">
+          <div class="dash">
+            <div class="dash-sidebar">
+              <div class="sb-icon on">▶</div>
+              <div class="sb-icon">◫</div>
+              <div class="sb-icon">◎</div>
+              <div class="sb-icon">⊞</div>
+              <div class="sb-icon" style="margin-top:auto;">⊙</div>
+            </div>
+            <div class="dash-panel">
+              <div class="mini-lbl">Monthly Output</div>
+              <div class="mini-stat">24 Assets</div>
+              <div class="mini-chart" style="height:55px;">
+                <svg viewBox="0 0 200 55" preserveAspectRatio="none" fill="none">
+                  <defs>
+                    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ff2d2d" stop-opacity=".15"/>
+                      <stop offset="100%" stop-color="#ff2d2d" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 42 C18 38 32 46 52 32 C68 20 82 40 102 26 C118 14 138 36 158 20 C173 9 188 16 200 10 L200 55 L0 55 Z" fill="url(#cg)"/>
+                  <path d="M0 42 C18 38 32 46 52 32 C68 20 82 40 102 26 C118 14 138 36 158 20 C173 9 188 16 200 10" stroke="#ff2d2d" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="158" cy="20" r="2.5" fill="#ff2d2d"/>
+                </svg>
+              </div>
+              <div class="mini-lbl">Active Deliverables</div>
+              <div class="asset-list">
+                <div class="asset-row">
+                  <div class="a-dot" style="background:var(--red)"></div>
+                  <span class="a-name">Cape Town Hero Film</span>
+                  <span class="a-badge s-done">Delivered</span>
+                </div>
+                <div class="asset-row">
+                  <div class="a-dot" style="background:#ffffff"></div>
+                  <span class="a-name">6× Social Reels — Q1</span>
+                  <span class="a-badge s-edit">In Edit</span>
+                </div>
+                <div class="asset-row">
+                  <div class="a-dot" style="background:rgba(255,255,255,0.2)"></div>
+                  <span class="a-name">Founder Story Series</span>
+                  <span class="a-badge s-plan">In Plan</span>
+                </div>
+                <div class="asset-row">
+                  <div class="a-dot" style="background:#888888"></div>
+                  <span class="a-name">Meta Campaign Ads</span>
+                  <span class="a-badge s-live">Live</span>
+                </div>
+              </div>
+            </div>
+            <div class="dash-panel">
+              <div class="mini-lbl">Platform Reach</div>
+              <div class="donut-row">
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="7"/>
+                  <circle cx="32" cy="32" r="24" fill="none" stroke="#ff2d2d" stroke-width="7" stroke-dasharray="45 106" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+                  <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="7" stroke-dasharray="30 121" stroke-dashoffset="-45" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+                  <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="7" stroke-dasharray="18 133" stroke-dashoffset="-75" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+                  <text x="32" y="35" text-anchor="middle" font-family="'Playfair Display',serif" font-size="8" fill="white">4P</text>
+                </svg>
+                <div class="d-legend">
+                  <div class="d-leg-row"><div class="d-leg-dot" style="background:var(--red)"></div>Instagram</div>
+                  <div class="d-leg-row"><div class="d-leg-dot" style="background:#ffffff"></div>YouTube</div>
+                  <div class="d-leg-row"><div class="d-leg-dot" style="background:#888888"></div>LinkedIn</div>
+                </div>
+              </div>
+              <div class="retainer-bar">
+                <div class="mini-lbl">Retainer Progress</div>
+                <div style="font-family:'Outfit',sans-serif;font-size:.95rem;color:var(--white);margin-top:.25rem;">Month 4 of 12</div>
+                <div class="ret-fill"><div class="ret-inner"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ DIFFERENTIATORS ════════════ -->
+<section class="section">
+<div class="wrap">
+  <div class="center" style="max-width:560px;margin:0 auto 3rem;">
+    <div class="sec-icon">◆</div>
+    <span class="sec-label">Why Voyager Visual</span>
+    <h2 class="sec-title">We are not a <em class="serif" style="color:var(--red);font-style:normal;">videographer.</em></h2>
+    <p class="sec-sub">Voyager Visual is a content growth partner. We sit between a production house and a marketing agency, combining cinematic craft with strategic thinking.</p>
+  </div>
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-icon">◈</div>
+      <h4>Strategy First</h4>
+      <p>Every shoot starts with a discovery process. We understand the business, the audience, and the sales journey before we plan a single shot.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">◈</div>
+      <h4>Cinematic Quality</h4>
+      <p>Premium production value that positions brands at the highest level. Cinema cameras, professional lighting, and world-class colour grading.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">◈</div>
+      <h4>Performance Driven</h4>
+      <p>We measure what works. Content is tested, refined, and improved based on real data. Every round of content gets sharper.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">◈</div>
+      <h4>Retainer Model</h4>
+      <p>No more one-off shoots with no follow-through. Our retainer model creates consistency, momentum, and compounding results over time.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">◈</div>
+      <h4>Full Ownership</h4>
+      <p>One partner who owns the journey from strategy through to results. No gaps between vendors. No finger-pointing. Clear accountability.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">◈</div>
+      <h4>Luxury Positioning</h4>
+      <p>We work exclusively with premium brands, luxury hospitality, high-end real estate, and founder-led businesses. Our portfolio reflects that standard.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ CLIENTS ════════════ -->
+<section class="section">
+<div class="wrap">
+  <div class="sec-icon" style="margin:0 0 1.5rem;">◎</div>
+  <div class="clients-split">
+    <div>
+      <span class="sec-label">Who We Serve</span>
+      <h2 class="sec-title">Built for brands that demand <em class="serif" style="color:var(--red);font-style:normal;">more.</em></h2>
+      <p class="sec-sub">Voyager Visual works with three types of clients. Each has a different need, but the outcome is the same: content that builds the brand and grows the business.</p>
+      <div class="pill-row">
+        <span class="pill on">Luxury Hospitality</span>
+        <span class="pill on">Luxury Real Estate</span>
+        <span class="pill on">Founder-Led Brands</span>
+        <span class="pill">Africa</span>
+        <span class="pill">Europe</span>
+        <span class="pill">Middle East</span>
+      </div>
+    </div>
+    <div class="client-cards">
+      <div class="client-card">
+        <h4>Luxury Hospitality</h4>
+        <p>Boutique hotels, safari lodges, luxury travel brands. We sell the emotion of the stay, not the room specifications. Content that makes people feel before they book.</p>
+      </div>
+      <div class="client-card">
+        <h4>Luxury Real Estate</h4>
+        <p>Developers, agencies, villa brands. We sell lifestyle and aspiration, not property specs. Cinematic storytelling that makes people feel before they buy.</p>
+      </div>
+      <div class="client-card">
+        <h4>Founder-Led Brands</h4>
+        <p>Entrepreneurs, personal brands, thought leaders. We build authority, trust, and audience through authentic storytelling that converts.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ WORKFLOW ════════════ -->
+<section class="section">
+<div class="wrap">
+  <div class="center" style="max-width:560px;margin:0 auto;">
+    <div class="sec-icon">→</div>
+    <span class="sec-label">How It Works</span>
+    <h2 class="sec-title">From discovery to <em class="serif" style="color:var(--red);font-style:normal;">results.</em></h2>
+    <p class="sec-sub">Every engagement follows the same proven process. No guesswork. No ambiguity. A clear path from conversation to commercial outcomes.</p>
+  </div>
+  <div class="workflow">
+    <div class="wf-step">
+      <div class="wf-circle serif">1</div>
+      <h4>Discovery</h4>
+      <p>We learn the business, the audience, the sales journey, and the brand voice. We identify what content needs to do before we plan anything.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-circle serif">2</div>
+      <h4>Strategy</h4>
+      <p>We design the content plan, define the hook frameworks, and map each asset to a purpose in the customer journey.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-circle serif">3</div>
+      <h4>Production</h4>
+      <p>We shoot. Cinema cameras, professional lighting, intentional direction. Every setup is planned, every shot is strategic.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-circle serif">4</div>
+      <h4>Delivery</h4>
+      <p>Assets are edited, graded, formatted for every platform, and delivered with hook and CTA variations ready to test.</p>
+    </div>
+    <div class="wf-step">
+      <div class="wf-circle serif">5</div>
+      <h4>Review</h4>
+      <p>We measure what works, report the data, and refine the next round. Every month the content gets sharper and the results compound.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ OUTCOMES ════════════ -->
+<section class="section">
+<div class="wrap">
+  <div class="center" style="max-width:560px;margin:0 auto;">
+    <div class="sec-icon">↑</div>
+    <span class="sec-label">What You Get</span>
+    <h2 class="sec-title">Expected <em class="serif" style="color:var(--red);font-style:normal;">outcomes.</em></h2>
+    <p class="sec-sub">When strategy, production, and distribution work together, the results compound. Here is what our clients can expect.</p>
+  </div>
+  <div class="outcomes-grid">
+    <div class="oc">
+      <h4>Brand Authority</h4>
+      <p>Consistent, premium content positions your brand as the leader in your market. You look and sound like the best because you are.</p>
+    </div>
+    <div class="oc">
+      <h4>Audience Growth</h4>
+      <p>Strategic content attracts the right people. Not vanity followers, but potential customers who trust you and want what you sell.</p>
+    </div>
+    <div class="oc">
+      <h4>Conversion Clarity</h4>
+      <p>Every asset maps to a stage in the customer journey. You know exactly what each piece of content is supposed to do and whether it is doing it.</p>
+    </div>
+    <div class="oc">
+      <h4>Content Consistency</h4>
+      <p>No more dry months. A retainer model ensures your brand is always visible, always fresh, always building momentum.</p>
+    </div>
+    <div class="oc">
+      <h4>Data-Driven Decisions</h4>
+      <p>Performance reporting shows what works and what does not. Every round of content is sharper than the last because it is informed by real results.</p>
+    </div>
+    <div class="oc">
+      <h4>Time Freedom</h4>
+      <p>You stop worrying about content. You stop scrambling for shoots. You have a partner who owns the system so you can focus on running your business.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ PRICING ════════════ -->
+<section id="pricing" class="section">
+<div class="wrap">
+  <div class="center" style="max-width:560px;margin:0 auto;">
+    <div class="sec-icon">◫</div>
+    <span class="sec-label">The Offer</span>
+    <h2 class="sec-title">Three clear <em class="serif" style="color:var(--red);font-style:normal;">tiers.</em></h2>
+    <p class="sec-sub">No custom quoting. No back-and-forth. Choose the level of support your brand needs and we start building within two weeks.</p>
+    <div class="billing-toggle">
+      <span class="t-lbl on" id="lbl-m">Monthly</span>
+      <div class="t-track" id="t-track" onclick="toggleBilling()">
+        <div class="t-thumb"></div>
+      </div>
+      <span class="t-lbl" id="lbl-a">Annual</span>
+      <span class="save-tag" id="save-tag">Save 15%</span>
+    </div>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="pc">
+      <div class="pc-tier">Foundation</div>
+      <div style="margin-bottom:.25rem;">
+        <span class="pc-amount" data-m="£3,500" data-a="£2,975">£3,500</span>
+        <span class="pc-period">/ month</span>
+      </div>
+      <div class="pc-desc">For brands starting their content journey. Build the visual foundation and start creating consistently.</div>
+      <ul class="pc-features">
+        <li>1 production day per month</li>
+        <li>8 social media reels</li>
+        <li>Content strategy and direction</li>
+        <li>Brand visual guidelines</li>
+        <li>B-roll asset library</li>
+        <li>Monthly content calendar</li>
+        <li>Platform formatting (9:16 + 1:1)</li>
+        <li>2 revision rounds</li>
+      </ul>
+      <a href="#cta" class="pc-btn">Book a Discovery Call</a>
+    </div>
+
+    <div class="pc featured">
+      <div class="pc-tier">Growth — Recommended</div>
+      <div style="margin-bottom:.25rem;">
+        <span class="pc-amount" data-m="£8,000" data-a="£6,800">£8,000</span>
+        <span class="pc-period">/ month</span>
+      </div>
+      <div class="pc-desc">For brands ready to scale. Full strategy, consistent production, and distribution across platforms.</div>
+      <ul class="pc-features">
+        <li>Everything in Foundation +</li>
+        <li>2 production days per month</li>
+        <li>16 social media reels</li>
+        <li>1 hero brand film per quarter</li>
+        <li>Hook and CTA variation testing</li>
+        <li>Social media publishing</li>
+        <li>Performance reporting</li>
+        <li>Founder-led content direction</li>
+        <li>3 revision rounds</li>
+      </ul>
+      <a href="#cta" class="pc-btn cta">Book a Discovery Call</a>
+    </div>
+
+    <div class="pc">
+      <div class="pc-tier">Flagship</div>
+      <div style="margin-bottom:.25rem;">
+        <span class="pc-amount" data-m="£15,000" data-a="£12,750">£15,000</span>
+        <span class="pc-period">/ month</span>
+      </div>
+      <div class="pc-desc">The full ecosystem. Strategy, production, publishing, and paid promotion managed end to end.</div>
+      <ul class="pc-features">
+        <li>Everything in Growth +</li>
+        <li>3+ production days per month</li>
+        <li>20+ social media assets</li>
+        <li>Hero films and campaign content</li>
+        <li>Meta ads management</li>
+        <li>Full performance reporting</li>
+        <li>Quarterly KPI reviews</li>
+        <li>Founder storytelling series</li>
+        <li>Landing page consultation</li>
+      </ul>
+      <a href="#cta" class="pc-btn">Book a Discovery Call</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ PARTNERSHIP ════════════ -->
+<section class="section">
+<div class="wrap">
+  <div class="partner-split">
+    <div>
+      <span class="sec-label">The Partnership</span>
+      <h2 class="sec-title">We are not a vendor. We are your content <em class="serif" style="color:var(--red);font-style:normal;">partner.</em></h2>
+      <p class="sec-sub" style="margin-bottom:1.25rem;">Voyager Visual does not work on a project basis. We build long-term partnerships because content compounds over time. Month one is the foundation. Month six is where the real results begin.</p>
+      <p class="sec-sub">Our retainer model means we learn your brand deeply, refine continuously, and take ownership of the outcome, not just the deliverable.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-card">
+        <h4>What a vendor does</h4>
+        <p>Shows up, shoots, delivers files, sends an invoice. No strategy, no follow-through, no ownership of results. You get content, not growth.</p>
+      </div>
+      <div class="compare-card good">
+        <h4>What a partner does</h4>
+        <p>Learns the brand, plans the strategy, produces the content, manages distribution, measures results, and refines every month. You get a system that grows.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════ CTA ════════════ -->
+<section id="cta">
+  <h2 class="serif">Ready to <em>start?</em></h2>
+  <p>Three steps to getting started with Voyager Visual.</p>
+  <div class="cta-steps">
+    <div class="cs">
+      <div class="cs-num serif">1</div>
+      <h4>Discovery Call</h4>
+      <p>30 minutes to understand your brand</p>
+    </div>
+    <div class="cs">
+      <div class="cs-num serif">2</div>
+      <h4>Custom Proposal</h4>
+      <p>A tailored plan for your goals</p>
+    </div>
+    <div class="cs">
+      <div class="cs-num serif">3</div>
+      <h4>First Shoot</h4>
+      <p>We start building within 2 weeks</p>
+    </div>
+  </div>
+  <div style="margin-top:3rem;position:relative;z-index:1;">
+    <a href="/cdn-cgi/l/email-protection#ddb5b8b1b1b29dabb2a4bcbab8afabb4aea8bcb1f3beb2f3a8b6" class="btn btn-primary">Book a Discovery Call</a>
+  </div>
+</section>
+
+<!-- ════════════ LOGO STRIP ════════════ -->
+<div class="logos-section">
+  <div class="logos-label">Brands we work with</div>
+  <div class="marquee-outer">
+    <div class="marquee-row">
+
+      <!-- THE ROYAL PORTFOLIO -->
+      <div class="logo-brand">
+        <div class="lb-royal">
+          <span class="lb-royal-crown">♔</span>
+          THE ROYAL PORTFOLIO
+        </div>
+      </div>
+
+      <!-- THE LEADING HOTELS OF THE WORLD -->
+      <div class="logo-brand">
+        <div class="lb-leading">
+          THE LEADING HOTELS<br>OF THE WORLD<sup style="font-size:.4rem;">®</sup>
+        </div>
+      </div>
+
+      <!-- SIX SENSES -->
+      <div class="logo-brand">
+        <div class="lb-six">
+          <div class="lb-six-dots">
+            <div class="lb-six-dot"></div><div class="lb-six-dot"></div>
+            <div class="lb-six-dot"></div><div class="lb-six-dot"></div>
+            <div class="lb-six-dot"></div><div class="lb-six-dot"></div>
+          </div>
+          <div class="lb-six-text">SIX SENSES</div>
+        </div>
+      </div>
+
+      <!-- TSWALU -->
+      <div class="logo-brand">
+        <div class="lb-tswalu">TSWALU</div>
+      </div>
+
+      <!-- FORBES GLOBAL PROPERTIES -->
+      <div class="logo-brand">
+        <div class="lb-forbes">
+          <div class="lb-forbes-main">Forbes</div>
+          <div class="lb-forbes-sub">Global Properties</div>
+        </div>
+      </div>
+
+      <!-- ONE&ONLY -->
+      <div class="logo-brand">
+        <div class="lb-oneonly">One&amp;Only</div>
+      </div>
+
+      <!-- THE RITZ-CARLTON -->
+      <div class="logo-brand">
+        <div class="lb-ritz">
+          <div class="lb-ritz-crest">🦁</div>
+          <div class="lb-ritz-text">THE RITZ · CARLTON</div>
+        </div>
+      </div>
+
+      <!-- ── DUPLICATE FOR SEAMLESS LOOP ── -->
+
+      <div class="logo-brand">
+        <div class="lb-royal">
+          <span class="lb-royal-crown">♔</span>
+          THE ROYAL PORTFOLIO
+        </div>
+      </div>
+      <div class="logo-brand">
+        <div class="lb-leading">
+          THE LEADING HOTELS<br>OF THE WORLD<sup style="font-size:.4rem;">®</sup>
+        </div>
+      </div>
+      <div class="logo-brand">
+        <div class="lb-six">
+          <div class="lb-six-dots">
+            <div class="lb-six-dot"></div><div class="lb-six-dot"></div>
+            <div class="lb-six-dot"></div><div class="lb-six-dot"></div>
+            <div class="lb-six-dot"></div><div class="lb-six-dot"></div>
+          </div>
+          <div class="lb-six-text">SIX SENSES</div>
+        </div>
+      </div>
+      <div class="logo-brand">
+        <div class="lb-tswalu">TSWALU</div>
+      </div>
+      <div class="logo-brand">
+        <div class="lb-forbes">
+          <div class="lb-forbes-main">Forbes</div>
+          <div class="lb-forbes-sub">Global Properties</div>
+        </div>
+      </div>
+      <div class="logo-brand">
+        <div class="lb-oneonly">One&amp;Only</div>
+      </div>
+      <div class="logo-brand">
+        <div class="lb-ritz">
+          <div class="lb-ritz-crest">🦁</div>
+          <div class="lb-ritz-text">THE RITZ · CARLTON</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-logo">Voyager <span>Visual</span></div>
+  <div class="footer-locations">Cape Town · London · Dubai</div>
+  <div class="footer-copy">© 2025 Voyager Visual. All rights reserved.</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function setFeat(el){
+  document.querySelectorAll('.feat-item').forEach(f=>f.classList.remove('active'));
+  el.classList.add('active');
+}
+
+let annual=false;
+function toggleBilling(){
+  annual=!annual;
+  document.getElementById('t-track').classList.toggle('on',annual);
+  document.getElementById('lbl-m').classList.toggle('on',!annual);
+  document.getElementById('lbl-a').classList.toggle('on',annual);
+  document.getElementById('save-tag').classList.toggle('sh
